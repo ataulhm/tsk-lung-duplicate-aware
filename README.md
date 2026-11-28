@@ -1,5 +1,3 @@
-# tsk-lung-duplicate-aware
-Duplicate-aware evaluation of an interpretable TSK neuro-fuzzy classifier for lung cancer risk prediction from clinical data
 # Duplicate-aware evaluation of an interpretable TSK neuro-fuzzy classifier for lung cancer risk
 
 This repository holds the code and results for the paper "Duplicate-aware evaluation of an interpretable TSK neuro-fuzzy classifier for lung cancer risk prediction from clinical data" (A. H. Mandal, S. Chakraborty).

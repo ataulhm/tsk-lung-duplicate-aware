@@ -1,0 +1,128 @@
+{
+ "dataset": "D1",
+ "cv": [],
+ "consensus_n_rules": [
+  3
+ ],
+ "consensus_support": [
+  [
+   9,
+   10,
+   10
+  ]
+ ],
+ "consensus_train_acc": [
+  1.0
+ ],
+ "consensus_centre_rms_shift_z": [],
+ "consensus_rules_batch0": [
+  {
+   "rule": 1,
+   "records": 44,
+   "predicts": 0,
+   "record_classes": [
+    44,
+    0,
+    0
+   ],
+   "support_seeds": 9,
+   "centre": {
+    "Age": 37.76,
+    "Gender": 1.47,
+    "Air Pollution": 3.49,
+    "Alcohol use": 3.74,
+    "Dust Allergy": 4.36,
+    "OccuPational Hazards": 4.29,
+    "Genetic Risk": 3.52,
+    "chronic Lung Disease": 3.33,
+    "Balanced Diet": 3.83,
+    "Obesity": 3.9,
+    "Smoking": 3.63,
+    "Passive Smoker": 3.49,
+    "Chest Pain": 3.49,
+    "Coughing of Blood": 3.72,
+    "Fatigue": 3.02,
+    "Weight Loss": 2.86,
+    "Shortness of Breath": 2.96,
+    "Wheezing": 2.43,
+    "Swallowing Difficulty": 2.04,
+    "Clubbing of Finger Nails": 2.12,
+    "Frequent Cold": 2.92,
+    "Dry Cough": 3.88,
+    "Snoring": 2.29
+   }
+  },
+  {
+   "rule": 2,
+   "records": 39,
+   "predicts": 1,
+   "record_classes": [
+    3,
+    18,
+    18
+   ],
+   "support_seeds": 10,
+   "centre": {
+    "Age": 38.72,
+    "Gender": 1.39,
+    "Air Pollution": 3.47,
+    "Alcohol use": 5.11,
+    "Dust Allergy": 5.6,
+    "OccuPational Hazards": 5.43,
+    "Genetic Risk": 5.62,
+    "chronic Lung Disease": 4.74,
+    "Balanced Diet": 4.6,
+    "Obesity": 4.91,
+    "Smoking": 4.15,
+    "Passive Smoker": 4.36,
+    "Chest Pain": 5.35,
+    "Coughing of Blood": 4.56,
+    "Fatigue": 2.38,
+    "Weight Loss": 3.94,
+    "Shortness of Breath": 4.35,
+    "Wheezing": 3.19,
+    "Swallowing Difficulty": 3.03,
+    "Clubbing of Finger Nails": 4.68,
+    "Frequent Cold": 2.54,
+    "Dry Cough": 3.74,
+    "Snoring": 2.03
+   }
+  },
+  {
+   "rule": 3,
+   "records": 69,
+   "predicts": 1,
+   "record_classes": [
+    0,
+    34,
+    35
+   ],
+   "support_seeds": 10,
+   "centre": {
+    "Age": 36.53,
+    "Gender": 1.39,
+    "Air Pollution": 3.82,
+    "Alcohol use": 3.89,
+    "Dust Allergy": 5.2,
+    "OccuPational Hazards": 4.34,
+    "Genetic Risk": 4.12,
+    "chronic Lung Disease": 4.15,
+    "Balanced Diet": 4.5,
+    "Obesity": 4.19,
+    "Smoking": 3.5,
+    "Passive Smoker": 3.8,
+    "Chest Pain": 4.05,
+    "Coughing of Blood": 5.43,
+    "Fatigue": 4.91,
+    "Weight Loss": 3.88,
+    "Shortness of Breath": 4.63,
+    "Wheezing": 4.92,
+    "Swallowing Difficulty": 5.18,
+    "Clubbing of Finger Nails": 4.23,
+    "Frequent Cold": 4.41,
+    "Dry Cough": 3.46,
+    "Snoring": 3.87
+   }
+  }
+ ]
+}

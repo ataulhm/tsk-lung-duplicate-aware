@@ -1,0 +1,236 @@
+{
+ "dataset": "D2",
+ "n_unique": 275,
+ "stability": [
+  {
+   "seed": 43,
+   "ari": 0.183975977715415,
+   "matched_rule_class_agree": 1.0,
+   "n_active": 4,
+   "acc": 0.9236363636363636
+  },
+  {
+   "seed": 44,
+   "ari": 0.2766611251502672,
+   "matched_rule_class_agree": 1.0,
+   "n_active": 4,
+   "acc": 0.92
+  },
+  {
+   "seed": 45,
+   "ari": 0.32078530519025356,
+   "matched_rule_class_agree": 1.0,
+   "n_active": 4,
+   "acc": 0.9490909090909091
+  },
+  {
+   "seed": 46,
+   "ari": 0.21407491644653384,
+   "matched_rule_class_agree": 1.0,
+   "n_active": 4,
+   "acc": 0.9490909090909091
+  },
+  {
+   "seed": 47,
+   "ari": 0.25174127300134064,
+   "matched_rule_class_agree": 1.0,
+   "n_active": 4,
+   "acc": 0.9490909090909091
+  },
+  {
+   "seed": 48,
+   "ari": 0.23345872969676584,
+   "matched_rule_class_agree": 1.0,
+   "n_active": 4,
+   "acc": 0.9309090909090909
+  },
+  {
+   "seed": 49,
+   "ari": 0.0902842298857904,
+   "matched_rule_class_agree": 1.0,
+   "n_active": 4,
+   "acc": 0.9381818181818182
+  },
+  {
+   "seed": 50,
+   "ari": 0.24331283416840407,
+   "matched_rule_class_agree": 1.0,
+   "n_active": 4,
+   "acc": 0.9309090909090909
+  },
+  {
+   "seed": 51,
+   "ari": 0.22576592786788138,
+   "matched_rule_class_agree": 1.0,
+   "n_active": 4,
+   "acc": 0.9418181818181818
+  }
+ ],
+ "ari_pairwise_mean": 0.29281041684209286,
+ "ari_pairwise_min": 0.060594350130252626,
+ "n_active_rules": [
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4
+ ],
+ "acc_per_seed": [
+  0.9163636363636364,
+  0.9236363636363636,
+  0.92,
+  0.9490909090909091,
+  0.9490909090909091,
+  0.9490909090909091,
+  0.9309090909090909,
+  0.9381818181818182,
+  0.9309090909090909,
+  0.9418181818181818
+ ],
+ "tsk_perm_importance": {
+  "GENDER": 0.00581818181818185,
+  "AGE": 0.0005454545454545489,
+  "SMOKING": -0.011999999999999983,
+  "YELLOW_FINGERS": 0.0032727272727272883,
+  "ANXIETY": 0.006363636363636388,
+  "PEER_PRESSURE": 0.005090909090909123,
+  "CHRONIC DISEASE": 0.012727272727272749,
+  "FATIGUE": 0.020000000000000028,
+  "ALLERGY": 0.03018181818181819,
+  "WHEEZING": 0.0012727272727272865,
+  "ALCOHOL CONSUMING": 0.01436363636363639,
+  "COUGHING": -0.0029090909090908946,
+  "SHORTNESS OF BREATH": -0.007090909090909076,
+  "SWALLOWING DIFFICULTY": 0.0061818181818182,
+  "CHEST PAIN": -0.0029090909090908833
+ },
+ "rf_mean_abs_shap": {
+  "GENDER": 0.006607415301890496,
+  "AGE": 0.0178525404242288,
+  "SMOKING": 0.007549370328243845,
+  "YELLOW_FINGERS": 0.030973862574507047,
+  "ANXIETY": 0.019025701182161455,
+  "PEER_PRESSURE": 0.02808676403187511,
+  "CHRONIC DISEASE": 0.030916125362761275,
+  "FATIGUE": 0.02588742149349102,
+  "ALLERGY": 0.0556494334868472,
+  "WHEEZING": 0.02801221850873393,
+  "ALCOHOL CONSUMING": 0.04767548894713666,
+  "COUGHING": 0.0311155429288012,
+  "SHORTNESS OF BREATH": 0.00883384377407588,
+  "SWALLOWING DIFFICULTY": 0.0375505249958659,
+  "CHEST PAIN": 0.017687423043821305
+ },
+ "spearman_rho": 0.5428571428571428,
+ "spearman_p": 0.036521822554837345,
+ "top5_overlap": 2,
+ "top5_tsk": [
+  "ALLERGY",
+  "FATIGUE",
+  "ALCOHOL CONSUMING",
+  "CHRONIC DISEASE",
+  "ANXIETY"
+ ],
+ "top5_shap": [
+  "ALLERGY",
+  "ALCOHOL CONSUMING",
+  "SWALLOWING DIFFICULTY",
+  "COUGHING",
+  "YELLOW_FINGERS"
+ ],
+ "rules_seed42": [
+  {
+   "rule": 1,
+   "records": 108,
+   "votes_class": 1,
+   "centre": {
+    "GENDER": 0.71,
+    "AGE": 63.48,
+    "SMOKING": 1.39,
+    "YELLOW_FINGERS": 1.38,
+    "ANXIETY": 1.16,
+    "PEER_PRESSURE": 1.33,
+    "CHRONIC DISEASE": 1.73,
+    "FATIGUE": 1.71,
+    "ALLERGY": 1.66,
+    "WHEEZING": 1.45,
+    "ALCOHOL CONSUMING": 1.73,
+    "COUGHING": 1.65,
+    "SHORTNESS OF BREATH": 1.73,
+    "SWALLOWING DIFFICULTY": 1.2,
+    "CHEST PAIN": 1.58
+   }
+  },
+  {
+   "rule": 2,
+   "records": 64,
+   "votes_class": 1,
+   "centre": {
+    "GENDER": 0.23,
+    "AGE": 64.01,
+    "SMOKING": 1.68,
+    "YELLOW_FINGERS": 1.82,
+    "ANXIETY": 1.75,
+    "PEER_PRESSURE": 1.62,
+    "CHRONIC DISEASE": 1.88,
+    "FATIGUE": 1.57,
+    "ALLERGY": 1.47,
+    "WHEEZING": 1.48,
+    "ALCOHOL CONSUMING": 1.46,
+    "COUGHING": 1.35,
+    "SHORTNESS OF BREATH": 1.43,
+    "SWALLOWING DIFFICULTY": 1.76,
+    "CHEST PAIN": 1.4
+   }
+  },
+  {
+   "rule": 3,
+   "records": 64,
+   "votes_class": 1,
+   "centre": {
+    "GENDER": 0.33,
+    "AGE": 60.33,
+    "SMOKING": 1.4,
+    "YELLOW_FINGERS": 1.73,
+    "ANXIETY": 1.71,
+    "PEER_PRESSURE": 1.84,
+    "CHRONIC DISEASE": 1.21,
+    "FATIGUE": 1.69,
+    "ALLERGY": 1.48,
+    "WHEEZING": 1.76,
+    "ALCOHOL CONSUMING": 1.36,
+    "COUGHING": 1.41,
+    "SHORTNESS OF BREATH": 1.49,
+    "SWALLOWING DIFFICULTY": 1.66,
+    "CHEST PAIN": 1.57
+   }
+  },
+  {
+   "rule": 4,
+   "records": 39,
+   "votes_class": 1,
+   "centre": {
+    "GENDER": 0.74,
+    "AGE": 66.04,
+    "SMOKING": 1.72,
+    "YELLOW_FINGERS": 1.53,
+    "ANXIETY": 1.65,
+    "PEER_PRESSURE": 1.21,
+    "CHRONIC DISEASE": 1.19,
+    "FATIGUE": 1.72,
+    "ALLERGY": 1.47,
+    "WHEEZING": 1.61,
+    "ALCOHOL CONSUMING": 1.63,
+    "COUGHING": 1.79,
+    "SHORTNESS OF BREATH": 1.78,
+    "SWALLOWING DIFFICULTY": 1.39,
+    "CHEST PAIN": 1.76
+   }
+  }
+ ]
+}
