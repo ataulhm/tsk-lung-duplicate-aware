@@ -1,2 +1,57 @@
 # tsk-lung-duplicate-aware
 Duplicate-aware evaluation of an interpretable TSK neuro-fuzzy classifier for lung cancer risk prediction from clinical data
+# Duplicate-aware evaluation of an interpretable TSK neuro-fuzzy classifier for lung cancer risk
+
+This repository holds the code and results for the paper "Duplicate-aware evaluation of an interpretable TSK neuro-fuzzy classifier for lung cancer risk prediction from clinical data" (A. H. Mandal, S. Chakraborty).
+
+## What it does
+- Audits two public lung cancer datasets for exact duplicate records:
+  - D1: 848 of 1,000 records are duplicates.
+  - D2: 34 of 309 records are duplicates.
+- Compares naive stratified 5-fold CV with grouped CV, where identical records never cross folds. Nine models are compared:
+  - LogReg, DT, RF, SVM, MLP;
+  - first-order TSK with 4, 8 and 16 rules;
+  - grid-partition ANFIS.
+- Reports:
+  - accuracy, macro-F1, AUC, Brier score and ECE;
+  - bootstrap CIs and McNemar tests on unique records;
+  - rule stability across seeds;
+  - SHAP comparison;
+  - a consensus rule base;
+  - a control experiment on pairing clinical records with unrelated CT images.
+
+## Setup
+```
+pip install -r requirements.txt
+```
+Put the data in `data/` as described in `data/README.md`.
+
+## Reproduce
+```
+cd src
+python run_cv_experiments.py D1 ../results/main      # naive vs grouped CV, out-of-fold probabilities
+python run_cv_experiments.py D2 ../results/main
+python summarize_results.py ../results/main     # summary tables, bootstrap CIs, McNemar, reliability data
+python rule_stability_shap.py D1 ../results/main    # rule stability over 10 seeds + SHAP comparison
+python rule_stability_shap.py D2 ../results/main
+python consensus_rules.py D1 ../results/consensus
+python consensus_rules.py D2 ../results/consensus
+python ct_pairing_control.py ../results/pairing      # needs data/pairing (see data/README.md)
+```
+Seeds are fixed (42-44 for the CV splits, 42-71 for the rule experiments). On a 2-core CPU the full run takes several hours, mostly because of the TSK models on D1.
+
+## Results files
+| Folder | Contents |
+|---|---|
+| `results/main/summary_metrics.csv` | All metrics, mean and SD over seeds, both protocols |
+| `results/main/bootstrap_ci.csv` | 95% bootstrap CIs on unique records |
+| `results/main/mcnemar_tests.csv` | McNemar tests, TSK-R8 vs each model |
+| `results/main/rules_D*.json` | Rule stability, SHAP vs TSK importance, readable rules |
+| `results/consensus/` | Consensus rule base: CV accuracy, stability, rules |
+| `results/pairing/` | CT pairing control |
+
+## Software
+The results in the paper were produced with Python 3.12.10 on Windows 11 (TensorFlow 2.21.0, scikit-learn 1.9.0, NumPy 2.5.1, pandas 3.0.3, SciPy 1.18.0, SHAP 0.54.1; pinned in `requirements.txt`). A rerun on Linux with Python 3.13 gave identical metrics to three decimals. A full run took about 3 hours on a 12-core laptop CPU.
+
+## License
+The code is released under the MIT License. The datasets keep their original licences.
