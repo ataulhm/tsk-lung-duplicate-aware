@@ -46,7 +46,7 @@ for ds in ("D1", "D2"):
             mu = [metrics(np.array(oof[f"{proto}|{s}|{m}"])[first], yu) for s in SEEDS] if proto == "grouped" else None
             r = dict(dataset=ds, protocol=proto, model=m)
             for k in ms[0]:
-                r[k + "_mean"] = np.mean([x[k] for x in ms]); r[k + "_std"] = np.std([x[k] for x in ms])
+                r[k + "_mean"] = np.mean([x[k] for x in ms]); r[k + "_std"] = np.std([x[k] for x in ms], ddof=1)  # sample SD over seeds
             if mu:
                 r["acc_unique"] = np.mean([x["acc"] for x in mu]); r["f1_unique"] = np.mean([x["f1"] for x in mu])
             r["fit_time_s"] = meta["fit_time_s"][m]
