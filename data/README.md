@@ -7,7 +7,7 @@ The datasets are not redistributed here. Download them from Kaggle and place the
 | `cancer patient data sets.csv` | https://www.kaggle.com/datasets/thedevastator/cancer-patients-and-air-pollution-a-new-link (1,000 rows) |
 | `survey lung cancer.csv` | https://www.kaggle.com/datasets/mysarahmadbhat/lung-cancer (309 rows) |
 
-Only the pairing control (`src/exp_pairing.py`) needs image features. Put them in `data/pairing/`:
+Only the pairing control (`src/ct_pairing_control.py`, Section 3.9 of the paper) needs image features. Put them in `data/pairing/`:
 - `cv_cnn_features.npy`: frozen DenseNet121 features (1000 x 1024), one row per image.
 - `cv_cnn_feature_paths.txt`: one image path per line, in the same order. The file names must match the clinical `Patient Id` (P1 ... P1000).
 
