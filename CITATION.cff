@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite it as below."
+title: "tsk-lung-duplicate-aware: duplicate-aware evaluation of an interpretable TSK neuro-fuzzy classifier for lung cancer risk prediction"
+type: software
+authors:
+  - family-names: Mandal
+    given-names: Ataul Hoque
+    orcid: "https://orcid.org/0009-0008-0760-2158"
+    affiliation: "Seacom Skills University; Brainware University"
+  - family-names: Chakraborty
+    given-names: Sanjukta
+    affiliation: "Seacom Skills University"
+repository-code: "https://github.com/ataulhm/tsk-lung-duplicate-aware"
+license: MIT
+version: "1.0.0"
+date-released: "2026-11-29"

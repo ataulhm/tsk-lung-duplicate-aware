@@ -41,15 +41,35 @@ Seeds are fixed (42-44 for the CV splits, 42-71 for the rule experiments). On a 
 ## Results files
 | Folder | Contents |
 |---|---|
-| `results/main/summary_metrics.csv` | All metrics, mean and SD over seeds, both protocols |
+| `results/main/summary_metrics.csv` | All metrics, mean and sample SD (n − 1) over the three seeds, both protocols |
 | `results/main/bootstrap_ci.csv` | 95% bootstrap CIs on unique records |
 | `results/main/mcnemar_tests.csv` | McNemar tests, TSK-R8 vs each model |
 | `results/main/rules_D*.json` | Rule stability, SHAP vs TSK importance, readable rules |
 | `results/consensus/` | Consensus rule base: CV accuracy, stability, rules |
-| `results/pairing/` | CT pairing control |
+| `results/main/reliability.json` | Reliability-curve data (grouped CV, seed-averaged) |
+| `results/main/oof_D*.json`, `meta_D*.json` | Out-of-fold probabilities, labels, duplicate groups and fit times |
+| `results/pairing/` | CT pairing control (`pairing_runs.csv` per seed, `pairing_summary.csv` mean and sample SD) |
+
+## Where each result in the paper comes from
+| Paper | File |
+|---|---|
+| Table 1 (duplicate audit) | `results/main/meta_D*.json` |
+| Fig. 1 (naive vs grouped accuracy) | `results/main/summary_metrics.csv` |
+| Table 2 (grouped CV) | `results/main/summary_metrics.csv` |
+| Table 3 (unique records, 95% CIs) and McNemar tests | `results/main/bootstrap_ci.csv`, `results/main/mcnemar_tests.csv` |
+| Table 4 (rules), rule stability, SHAP comparison | `results/main/rules_D*.json` |
+| Table 5 (consensus rule base) | `results/consensus/consensus_D*.json` |
+| Table 6 (CT pairing control) | `results/pairing/pairing_runs.csv` |
+
+Values in the paper are rounded from full precision; recompute from the per-seed files rather than from the 4-decimal summaries if you need the third decimal.
 
 ## Software
 The results in the paper were produced with Python 3.12.10 on Windows 11 (TensorFlow 2.21.0, scikit-learn 1.9.0, NumPy 2.5.1, pandas 3.0.3, SciPy 1.18.0, SHAP 0.54.1; pinned in `requirements.txt`). A rerun on Linux with Python 3.13 gave identical metrics to three decimals. A full run took about 3 hours on a 12-core laptop CPU.
+
+## Citation
+The accompanying manuscript is under review. Until it is published, please cite this repository (see `CITATION.cff`):
+
+Mandal AH, Chakraborty S (2026) tsk-lung-duplicate-aware: code and results for duplicate-aware evaluation of an interpretable TSK neuro-fuzzy classifier for lung cancer risk prediction. https://github.com/ataulhm/tsk-lung-duplicate-aware
 
 ## License
 The code is released under the MIT License. The datasets keep their original licences.
