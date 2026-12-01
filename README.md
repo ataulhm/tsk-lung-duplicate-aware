@@ -3,7 +3,7 @@
 This repository holds the code and results for the paper "Duplicate-aware evaluation of an interpretable TSK neuro-fuzzy classifier for lung cancer risk prediction from clinical data" (A. H. Mandal, S. Chakraborty).
 
 ## What it does
-- Audits two public lung cancer datasets for exact duplicate records:
+- Audits two public lung cancer datasets for records with identical predictor values ("predictor profiles"; labels are not compared, so one D2 profile holds two records with opposite labels):
   - D1: 848 of 1,000 records are duplicates.
   - D2: 34 of 309 records are duplicates.
 - Compares naive stratified 5-fold CV with grouped CV, where identical records never cross folds. Nine models are compared:
@@ -32,6 +32,8 @@ python run_cv_experiments.py D2 ../results/main
 python summarize_results.py ../results/main     # summary tables, bootstrap CIs, McNemar, reliability data
 python rule_stability_shap.py D1 ../results/main    # rule stability over 10 seeds + SHAP comparison
 python rule_stability_shap.py D2 ../results/main
+python rule_stability_shap.py D1 ../results/main 8  # same analysis with 8 rules -> rules_D1_R8.json
+python rule_stability_shap.py D2 ../results/main 8
 python consensus_rules.py D1 ../results/consensus
 python consensus_rules.py D2 ../results/consensus
 python ct_pairing_control.py ../results/pairing      # needs data/pairing (see data/README.md)
@@ -43,8 +45,8 @@ Seeds are fixed (42-44 for the CV splits, 42-71 for the rule experiments). On a 
 |---|---|
 | `results/main/summary_metrics.csv` | All metrics, mean and sample SD (n − 1) over the three seeds, both protocols |
 | `results/main/bootstrap_ci.csv` | 95% bootstrap CIs on unique records |
-| `results/main/mcnemar_tests.csv` | McNemar tests, TSK-R8 vs each model |
-| `results/main/rules_D*.json` | Rule stability, SHAP vs TSK importance, readable rules |
+| `results/main/mcnemar_tests.csv` | McNemar tests, TSK-R8 vs each model (raw and Holm-adjusted p, min/max over seeds) |
+| `results/main/rules_D*.json`, `rules_D*_R8.json` | Rule stability (4 and 8 rules), SHAP vs TSK importance, readable rules |
 | `results/consensus/` | Consensus rule base: CV accuracy, stability, rules |
 | `results/main/reliability.json` | Reliability-curve data (grouped CV, seed-averaged) |
 | `results/main/oof_D*.json`, `meta_D*.json` | Out-of-fold probabilities, labels, duplicate groups and fit times |
@@ -57,7 +59,7 @@ Seeds are fixed (42-44 for the CV splits, 42-71 for the rule experiments). On a 
 | Fig. 1 (naive vs grouped accuracy) | `results/main/summary_metrics.csv` |
 | Table 2 (grouped CV) | `results/main/summary_metrics.csv` |
 | Table 3 (unique records, 95% CIs) and McNemar tests | `results/main/bootstrap_ci.csv`, `results/main/mcnemar_tests.csv` |
-| Table 4 (rules), rule stability, SHAP comparison | `results/main/rules_D*.json` |
+| Table 4 (rules), rule stability (4 and 8 rules), SHAP comparison | `results/main/rules_D*.json`, `rules_D*_R8.json` |
 | Table 5 (consensus rule base) | `results/consensus/consensus_D*.json` |
 | Table 6 (CT pairing control) | `results/pairing/pairing_runs.csv` |
 
