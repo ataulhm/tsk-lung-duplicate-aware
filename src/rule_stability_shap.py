@@ -1,5 +1,5 @@
 """Rule stability across seeds and SHAP (RF) vs TSK permutation importance, on unique records.
-usage: python3 rule_stability_shap.py D1|D2 OUTDIR
+usage: python3 rule_stability_shap.py D1|D2 OUTDIR [N_RULES]   (default 4 rules; output rules_D*.json, or rules_D*_R8.json for 8 rules)
 """
 import json, sys, os
 import numpy as np
@@ -17,7 +17,7 @@ ds, OUT = sys.argv[1], sys.argv[2]
 X, y, g, feats = load(ds)
 first = np.unique(g, return_index=True)[1]
 Xu, yu = X[first], y[first]
-C = len(np.unique(y)); R = 4
+C = len(np.unique(y)); R = int(sys.argv[3]) if len(sys.argv) > 3 else 4
 sc = StandardScaler().fit(Xu); Z = sc.transform(Xu)
 
 runs = []
@@ -73,5 +73,7 @@ for r in range(R):
     rules.append(dict(rule=r + 1, records=int((ref["dom"] == r).sum()), votes_class=int(ref["rule_class"][r]),
                       centre={f: round(float(v), 2) for f, v in zip(feats, c)}))
 res["rules_seed42"] = rules
-json.dump(res, open(os.path.join(OUT, f"rules_{ds}.json"), "w"), indent=1)
+res["n_rules"] = R
+suffix = "" if R == 4 else f"_R{R}"
+json.dump(res, open(os.path.join(OUT, f"rules_{ds}{suffix}.json"), "w"), indent=1)
 print(json.dumps({k: v for k, v in res.items() if k not in ("rules_seed42", "tsk_perm_importance", "rf_mean_abs_shap")}, indent=1))

@@ -62,7 +62,7 @@ for ds in ("D1", "D2"):
         ci_rows.append(dict(dataset=ds, model=m, acc=(pr == yu).mean(), acc_lo=np.percentile(accs, 2.5), acc_hi=np.percentile(accs, 97.5),
                             f1=f1_score(yu, pr, average="macro"), f1_lo=np.percentile(f1s, 2.5), f1_hi=np.percentile(f1s, 97.5),
                             brier=brier(Pavg[m], yu), ece=ece(Pavg[m], yu)))
-    # McNemar exact, TSK-R8 vs others, unique records, grouped, per seed (report max p across seeds and pooled)
+    # McNemar exact, TSK-R8 vs others, unique records (one record per predictor profile), grouped, per seed; Holm-adjusted per seed
     for m in MODELS:
         if m == "TSK-R8": continue
         ps = []
@@ -72,7 +72,16 @@ for ds in ("D1", "D2"):
             n01, n10 = int((a & ~b).sum()), int((~a & b).sum())
             ps.append((n01, n10, 1.0 if n01 + n10 == 0 else binomtest(n01, n01 + n10, 0.5).pvalue))
         mc_rows.append(dict(dataset=ds, vs=m, tsk_only=sum(p[0] for p in ps), other_only=sum(p[1] for p in ps),
-                            p_min=min(p[2] for p in ps), p_max=max(p[2] for p in ps)))
+                            p_min=min(p[2] for p in ps), p_max=max(p[2] for p in ps), _p=[p[2] for p in ps]))
+    # Holm adjustment over the eight comparisons, separately for each seed of this dataset
+    cur = [r for r in mc_rows if r["dataset"] == ds]
+    for k in range(len(SEEDS)):
+        p = np.array([r["_p"][k] for r in cur]); o = np.argsort(p); adj = np.empty_like(p); run = 0.0
+        for rank, i in enumerate(o):
+            run = max(run, (len(p) - rank) * p[i]); adj[i] = min(1.0, run)
+        for r, q in zip(cur, adj): r.setdefault("_h", []).append(float(q))
+    for r in cur:
+        r["p_holm_min"], r["p_holm_max"] = min(r["_h"]), max(r["_h"]); del r["_p"], r["_h"]
     # reliability curves (grouped, seed-averaged, all rows, top-class confidence)
     for m in ("TSK-R8", "RF", "LogReg", "ANFIS-grid4"):
         P = np.mean([np.array(oof[f"grouped|{s}|{m}"]) for s in SEEDS], 0); conf = P.max(1); corr = P.argmax(1) == y
