@@ -34,7 +34,7 @@ def metrics(P, y):
                 auc=auc(P, y), brier=brier(P, y), ece=ece(P, y))
 
 
-rows, ci_rows, mc_rows, rel = [], [], [], {}
+rows, ci_rows, mc_rows, sens_rows, rel = [], [], [], [], {}
 for ds in ("D1", "D2"):
     oof = json.load(open(os.path.join(OUT, f"oof_{ds}.json"))); meta = json.load(open(os.path.join(OUT, f"meta_{ds}.json")))
     y = np.array(meta["y"]); g = np.array(meta["groups"])
@@ -62,6 +62,13 @@ for ds in ("D1", "D2"):
         ci_rows.append(dict(dataset=ds, model=m, acc=(pr == yu).mean(), acc_lo=np.percentile(accs, 2.5), acc_hi=np.percentile(accs, 97.5),
                             f1=f1_score(yu, pr, average="macro"), f1_lo=np.percentile(f1s, 2.5), f1_hi=np.percentile(f1s, 97.5),
                             brier=brier(Pavg[m], yu), ece=ece(Pavg[m], yu)))
+    # sensitivity: one record per distinct (profile, label) pair instead of one per profile
+    # (differs from the profile-level set only where a profile carries conflicting labels, e.g. D2: 276 vs 275)
+    distinct = np.unique(np.stack([g, y], 1), axis=0, return_index=True)[1]
+    for m in MODELS:
+        sens_rows.append(dict(dataset=ds, model=m, n_profiles=len(first), acc_profiles=float((Pavg[m].argmax(1) == yu).mean()),
+                              n_distinct_rows=len(distinct),
+                              acc_distinct_rows=float((np.mean([np.array(oof[f"grouped|{s}|{m}"]) for s in SEEDS], 0)[distinct].argmax(1) == y[distinct]).mean())))
     # McNemar exact, TSK-R8 vs others, unique records (one record per predictor profile), grouped, per seed; Holm-adjusted per seed
     for m in MODELS:
         if m == "TSK-R8": continue
@@ -94,6 +101,7 @@ for ds in ("D1", "D2"):
 pd.DataFrame(rows).round(4).to_csv(os.path.join(OUT, "summary_metrics.csv"), index=False)
 pd.DataFrame(ci_rows).round(4).to_csv(os.path.join(OUT, "bootstrap_ci.csv"), index=False)
 pd.DataFrame(mc_rows).to_csv(os.path.join(OUT, "mcnemar_tests.csv"), index=False)
+pd.DataFrame(sens_rows).round(4).to_csv(os.path.join(OUT, "unique_record_sensitivity.csv"), index=False)
 json.dump(rel, open(os.path.join(OUT, "reliability.json"), "w"))
 print(pd.DataFrame(rows)[["dataset", "protocol", "model", "acc_mean", "acc_std", "f1_mean", "auc_mean", "brier_mean", "ece_mean"]].round(3).to_string())
 print(pd.DataFrame(ci_rows).round(3).to_string()); print(pd.DataFrame(mc_rows).to_string())

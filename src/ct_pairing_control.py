@@ -65,7 +65,7 @@ for cname, (C_, I_, grp) in conds.items():
             Xtr, Xte = np.hstack(parts_tr), np.hstack(parts_te)
             sc = StandardScaler().fit(Xtr); Xtr, Xte = sc.transform(Xtr).astype(np.float32), sc.transform(Xte).astype(np.float32)
             P["LogReg"][te] = LogisticRegression(max_iter=3000).fit(Xtr, y[tr]).predict_proba(Xte)
-            km = fit_keras(TSK(8, Xtr.shape[1], 3), Xtr, y[tr], seed)
+            km = fit_keras(TSK(8, Xtr.shape[1], 3), Xtr, y[tr], seed, groups=grp[tr])
             P["TSK-R8"][te] = softmax(km.predict(Xte, verbose=0))
         for m, Pm in P.items():
             p = Pm.argmax(1)

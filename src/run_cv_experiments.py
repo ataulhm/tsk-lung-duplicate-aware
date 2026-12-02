@@ -10,7 +10,7 @@ import json, sys, os, time, itertools
 import numpy as np, pandas as pd
 os.environ["TF_CPP_MIN_LOG_LEVEL"] = "3"
 import tensorflow as tf
-from sklearn.model_selection import StratifiedKFold, StratifiedGroupKFold
+from sklearn.model_selection import StratifiedKFold, StratifiedGroupKFold, GroupShuffleSplit
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
@@ -81,13 +81,22 @@ class ANFISGrid(tf.keras.layers.Layer):
         return tf.reduce_sum(tf.expand_dims(w, -1) * lin, 1)
 
 
-def fit_keras(layer, Xtr, ytr, seed, epochs=150):
+def fit_keras(layer, Xtr, ytr, seed, epochs=150, groups=None):
+    """Adam, early stopping on 15% of the training data.
+    groups=None : last 15% of rows (used only on unique records, where rows cannot repeat).
+    groups given: a GroupShuffleSplit, so records of one group are all in the fit part or all in the
+                  validation part (pass np.arange(n) for a plain random split)."""
     tf.keras.utils.set_random_seed(seed)
     inp = tf.keras.Input((Xtr.shape[1],))
     m = tf.keras.Model(inp, layer(inp))
     m.compile(tf.keras.optimizers.Adam(1e-2), tf.keras.losses.SparseCategoricalCrossentropy(from_logits=True))
     cb = [tf.keras.callbacks.EarlyStopping("val_loss", patience=15, restore_best_weights=True)]
-    m.fit(Xtr, ytr, validation_split=0.15, epochs=epochs, batch_size=32, verbose=0, callbacks=cb)
+    if groups is None:
+        m.fit(Xtr, ytr, validation_split=0.15, epochs=epochs, batch_size=32, verbose=0, callbacks=cb)
+    else:
+        fit_i, val_i = next(GroupShuffleSplit(n_splits=1, test_size=0.15, random_state=seed).split(Xtr, ytr, groups))
+        m.fit(Xtr[fit_i], ytr[fit_i], validation_data=(Xtr[val_i], ytr[val_i]), epochs=epochs, batch_size=32,
+              verbose=0, callbacks=cb)
     return m
 
 
@@ -111,6 +120,7 @@ def run(name, out):
             for k, (tr, te) in enumerate(cv.split(X, y, groups)):
                 fold_ids[te] = k
                 sc = StandardScaler().fit(X[tr]); Xtr, Xte = sc.transform(X[tr]), sc.transform(X[te])
+                es_groups = groups[tr] if proto == "grouped" else np.arange(len(tr))  # early-stopping split follows the protocol
                 mods = {"LogReg": LogisticRegression(max_iter=2000),
                         "DT": DecisionTreeClassifier(max_depth=4, random_state=seed),
                         "RF": RandomForestClassifier(300, random_state=seed, n_jobs=2),
@@ -119,10 +129,10 @@ def run(name, out):
                 for m, clf in mods.items():
                     t = time.time(); clf.fit(Xtr, y[tr]); P[m][te] = clf.predict_proba(Xte); times[m].append(time.time() - t)
                 for R in (4, 8, 16):
-                    t = time.time(); km = fit_keras(TSK(R, Xtr.shape[1], C), Xtr, y[tr], seed)
+                    t = time.time(); km = fit_keras(TSK(R, Xtr.shape[1], C), Xtr, y[tr], seed, groups=es_groups)
                     P[f"TSK-R{R}"][te] = softmax(km.predict(Xte, verbose=0)); times[f"TSK-R{R}"].append(time.time() - t)
                 mi = mutual_info_classif(Xtr, y[tr], random_state=seed); top = np.argsort(-mi)[:4]
-                t = time.time(); km = fit_keras(ANFISGrid(4, C), Xtr[:, top], y[tr], seed)
+                t = time.time(); km = fit_keras(ANFISGrid(4, C), Xtr[:, top], y[tr], seed, groups=es_groups)
                 P["ANFIS-grid4"][te] = softmax(km.predict(Xte[:, top], verbose=0)); times["ANFIS-grid4"].append(time.time() - t)
                 print(name, proto, seed, k, {m: round(float((P[m][te].argmax(1) == y[te]).mean()), 3) for m in allm}, flush=True)
             for m in allm:
