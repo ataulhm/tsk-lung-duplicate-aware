@@ -6,10 +6,10 @@
  ],
  "consensus_support": [
   [
-   10,
    6,
-   8,
-   7
+   10,
+   10,
+   9
   ]
  ],
  "consensus_train_acc": [
@@ -19,110 +19,110 @@
  "consensus_rules_batch0": [
   {
    "rule": 1,
-   "records": 117,
+   "records": 43,
    "predicts": 1,
    "record_classes": [
-    20,
-    97
+    1,
+    42
    ],
-   "support_seeds": 10,
+   "support_seeds": 6,
    "centre": {
-    "GENDER": 0.72,
-    "AGE": 62.5,
-    "SMOKING": 1.57,
-    "YELLOW_FINGERS": 1.37,
-    "ANXIETY": 1.26,
-    "PEER_PRESSURE": 1.3,
-    "CHRONIC DISEASE": 1.55,
-    "FATIGUE": 1.67,
-    "ALLERGY": 1.66,
-    "WHEEZING": 1.57,
-    "ALCOHOL CONSUMING": 1.71,
-    "COUGHING": 1.65,
-    "SHORTNESS OF BREATH": 1.7,
-    "SWALLOWING DIFFICULTY": 1.27,
-    "CHEST PAIN": 1.66
+    "GENDER": 0.3,
+    "AGE": 64.07,
+    "SMOKING": 1.65,
+    "YELLOW_FINGERS": 1.64,
+    "ANXIETY": 1.62,
+    "PEER_PRESSURE": 1.56,
+    "CHRONIC DISEASE": 1.6,
+    "FATIGUE": 1.44,
+    "ALLERGY": 1.7,
+    "WHEEZING": 1.66,
+    "ALCOHOL CONSUMING": 1.75,
+    "COUGHING": 1.4,
+    "SHORTNESS OF BREATH": 1.45,
+    "SWALLOWING DIFFICULTY": 1.71,
+    "CHEST PAIN": 1.71
    }
   },
   {
    "rule": 2,
-   "records": 52,
+   "records": 85,
    "predicts": 1,
    "record_classes": [
-    2,
-    50
+    14,
+    71
    ],
-   "support_seeds": 6,
+   "support_seeds": 10,
    "centre": {
-    "GENDER": 0.33,
-    "AGE": 63.1,
-    "SMOKING": 1.57,
-    "YELLOW_FINGERS": 1.84,
-    "ANXIETY": 1.69,
-    "PEER_PRESSURE": 1.71,
-    "CHRONIC DISEASE": 1.51,
-    "FATIGUE": 1.83,
-    "ALLERGY": 1.38,
-    "WHEEZING": 1.42,
-    "ALCOHOL CONSUMING": 1.3,
-    "COUGHING": 1.55,
-    "SHORTNESS OF BREATH": 1.77,
-    "SWALLOWING DIFFICULTY": 1.53,
-    "CHEST PAIN": 1.51
+    "GENDER": 0.62,
+    "AGE": 63.75,
+    "SMOKING": 1.43,
+    "YELLOW_FINGERS": 1.42,
+    "ANXIETY": 1.22,
+    "PEER_PRESSURE": 1.34,
+    "CHRONIC DISEASE": 1.61,
+    "FATIGUE": 1.63,
+    "ALLERGY": 1.73,
+    "WHEEZING": 1.57,
+    "ALCOHOL CONSUMING": 1.7,
+    "COUGHING": 1.7,
+    "SHORTNESS OF BREATH": 1.63,
+    "SWALLOWING DIFFICULTY": 1.28,
+    "CHEST PAIN": 1.65
    }
   },
   {
    "rule": 3,
-   "records": 98,
+   "records": 96,
    "predicts": 1,
    "record_classes": [
-    15,
-    83
+    14,
+    82
    ],
-   "support_seeds": 8,
+   "support_seeds": 10,
    "centre": {
-    "GENDER": 0.26,
-    "AGE": 63.13,
-    "SMOKING": 1.52,
-    "YELLOW_FINGERS": 1.79,
-    "ANXIETY": 1.72,
-    "PEER_PRESSURE": 1.73,
-    "CHRONIC DISEASE": 1.64,
-    "FATIGUE": 1.58,
-    "ALLERGY": 1.5,
-    "WHEEZING": 1.54,
-    "ALCOHOL CONSUMING": 1.46,
-    "COUGHING": 1.41,
-    "SHORTNESS OF BREATH": 1.43,
-    "SWALLOWING DIFFICULTY": 1.71,
-    "CHEST PAIN": 1.44
+    "GENDER": 0.31,
+    "AGE": 62.59,
+    "SMOKING": 1.48,
+    "YELLOW_FINGERS": 1.84,
+    "ANXIETY": 1.69,
+    "PEER_PRESSURE": 1.76,
+    "CHRONIC DISEASE": 1.58,
+    "FATIGUE": 1.85,
+    "ALLERGY": 1.35,
+    "WHEEZING": 1.46,
+    "ALCOHOL CONSUMING": 1.29,
+    "COUGHING": 1.5,
+    "SHORTNESS OF BREATH": 1.62,
+    "SWALLOWING DIFFICULTY": 1.58,
+    "CHEST PAIN": 1.41
    }
   },
   {
    "rule": 4,
-   "records": 8,
+   "records": 51,
    "predicts": 1,
    "record_classes": [
-    0,
-    8
+    8,
+    43
    ],
-   "support_seeds": 7,
+   "support_seeds": 9,
    "centre": {
-    "GENDER": 0.72,
-    "AGE": 62.62,
-    "SMOKING": 1.4,
-    "YELLOW_FINGERS": 1.64,
-    "ANXIETY": 1.5,
-    "PEER_PRESSURE": 1.42,
-    "CHRONIC DISEASE": 1.36,
-    "FATIGUE": 1.68,
-    "ALLERGY": 1.45,
-    "WHEEZING": 1.66,
-    "ALCOHOL CONSUMING": 1.59,
-    "COUGHING": 1.65,
-    "SHORTNESS OF BREATH": 1.63,
-    "SWALLOWING DIFFICULTY": 1.56,
-    "CHEST PAIN": 1.56
+    "GENDER": 0.79,
+    "AGE": 62.24,
+    "SMOKING": 1.75,
+    "YELLOW_FINGERS": 1.37,
+    "ANXIETY": 1.47,
+    "PEER_PRESSURE": 1.26,
+    "CHRONIC DISEASE": 1.29,
+    "FATIGUE": 1.7,
+    "ALLERGY": 1.46,
+    "WHEEZING": 1.55,
+    "ALCOHOL CONSUMING": 1.68,
+    "COUGHING": 1.67,
+    "SHORTNESS OF BREATH": 1.78,
+    "SWALLOWING DIFFICULTY": 1.31,
+    "CHEST PAIN": 1.62
    }
   }
  ]

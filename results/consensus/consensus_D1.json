@@ -4,19 +4,6 @@
   {
    "split_seed": 42,
    "model": "consensus",
-   "acc": 0.97,
-   "f1": 0.969584584190765,
-   "n_rules": [
-    4,
-    4,
-    4,
-    4,
-    4
-   ]
-  },
-  {
-   "split_seed": 42,
-   "model": "single_R4",
    "acc": 0.96,
    "f1": 0.9596542255483825,
    "n_rules": [
@@ -28,23 +15,36 @@
    ]
   },
   {
+   "split_seed": 42,
+   "model": "single_R4",
+   "acc": 0.952,
+   "f1": 0.9522719507062384,
+   "n_rules": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  {
    "split_seed": 43,
    "model": "consensus",
+   "acc": 0.94,
+   "f1": 0.9388746852716281,
+   "n_rules": [
+    4,
+    4,
+    3,
+    3,
+    4
+   ]
+  },
+  {
+   "split_seed": 43,
+   "model": "single_R4",
    "acc": 0.95,
-   "f1": 0.9494910989608693,
-   "n_rules": [
-    4,
-    4,
-    4,
-    4,
-    4
-   ]
-  },
-  {
-   "split_seed": 43,
-   "model": "single_R4",
-   "acc": 0.941,
-   "f1": 0.9412562404546309,
+   "f1": 0.9480143748532766,
    "n_rules": [
     4,
     4,
@@ -56,21 +56,21 @@
   {
    "split_seed": 44,
    "model": "consensus",
-   "acc": 0.97,
-   "f1": 0.9692821359656819,
-   "n_rules": [
-    4,
-    4,
-    4,
-    4,
-    4
-   ]
-  },
-  {
-   "split_seed": 44,
-   "model": "single_R4",
    "acc": 0.97,
    "f1": 0.9683846812578416,
+   "n_rules": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "split_seed": 44,
+   "model": "single_R4",
+   "acc": 0.96,
+   "f1": 0.9595584492780755,
    "n_rules": [
     4,
     4,
@@ -81,32 +81,33 @@
   }
  ],
  "consensus_ari_pairs": [
-  0.5389962811120992,
-  0.5753428661193801,
-  0.8059553312022747
+  0.5298306920569062,
+  0.4023787029992364,
+  0.5583644278038498
  ],
  "consensus_n_rules": [
-  3,
+  4,
   4,
   4
  ],
  "consensus_support": [
   [
-   9,
    10,
-   10
+   10,
+   7,
+   6
   ],
   [
-   9,
+   10,
    10,
    8,
-   8
+   6
   ],
   [
    10,
+   9,
    10,
-   10,
-   5
+   7
   ]
  ],
  "consensus_train_acc": [
@@ -115,101 +116,152 @@
   1.0
  ],
  "consensus_centre_rms_shift_z": [
-  0.12248627096414566,
-  0.153553307056427
+  0.2947237491607666,
+  0.22345861792564392
  ],
  "consensus_rules_batch0": [
   {
    "rule": 1,
-   "records": 44,
-   "predicts": 0,
-   "support_seeds": 9,
+   "records": 7,
+   "predicts": 1,
+   "record_classes": [
+    0,
+    4,
+    3
+   ],
+   "support_seeds": 10,
    "centre": {
-    "Age": 37.76,
-    "Gender": 1.47,
-    "Air Pollution": 3.49,
-    "Alcohol use": 3.74,
-    "Dust Allergy": 4.36,
-    "OccuPational Hazards": 4.29,
-    "Genetic Risk": 3.52,
-    "chronic Lung Disease": 3.33,
-    "Balanced Diet": 3.83,
-    "Obesity": 3.9,
-    "Smoking": 3.63,
-    "Passive Smoker": 3.49,
-    "Chest Pain": 3.49,
-    "Coughing of Blood": 3.72,
-    "Fatigue": 3.02,
-    "Weight Loss": 2.86,
-    "Shortness of Breath": 2.96,
-    "Wheezing": 2.43,
-    "Swallowing Difficulty": 2.04,
-    "Clubbing of Finger Nails": 2.12,
-    "Frequent Cold": 2.92,
-    "Dry Cough": 3.88,
-    "Snoring": 2.29
+    "Age": 34.92,
+    "Gender": 1.37,
+    "Air Pollution": 3.77,
+    "Alcohol use": 3.83,
+    "Dust Allergy": 5.31,
+    "OccuPational Hazards": 4.77,
+    "Genetic Risk": 4.15,
+    "chronic Lung Disease": 4.02,
+    "Balanced Diet": 4.72,
+    "Obesity": 4.93,
+    "Smoking": 4.4,
+    "Passive Smoker": 4.72,
+    "Chest Pain": 4.39,
+    "Coughing of Blood": 5.63,
+    "Fatigue": 5.48,
+    "Weight Loss": 3.7,
+    "Shortness of Breath": 3.98,
+    "Wheezing": 4.61,
+    "Swallowing Difficulty": 5.05,
+    "Clubbing of Finger Nails": 3.93,
+    "Frequent Cold": 4.52,
+    "Dry Cough": 3.54,
+    "Snoring": 4.16
    }
   },
   {
    "rule": 2,
-   "records": 39,
+   "records": 10,
    "predicts": 1,
+   "record_classes": [
+    0,
+    10,
+    0
+   ],
    "support_seeds": 10,
    "centre": {
-    "Age": 38.72,
-    "Gender": 1.39,
-    "Air Pollution": 3.47,
-    "Alcohol use": 5.11,
-    "Dust Allergy": 5.6,
-    "OccuPational Hazards": 5.43,
-    "Genetic Risk": 5.62,
-    "chronic Lung Disease": 4.74,
-    "Balanced Diet": 4.6,
-    "Obesity": 4.91,
+    "Age": 40.68,
+    "Gender": 1.45,
+    "Air Pollution": 3.41,
+    "Alcohol use": 5.27,
+    "Dust Allergy": 5.34,
+    "OccuPational Hazards": 5.09,
+    "Genetic Risk": 5.25,
+    "chronic Lung Disease": 4.47,
+    "Balanced Diet": 4.34,
+    "Obesity": 5.24,
     "Smoking": 4.15,
-    "Passive Smoker": 4.36,
-    "Chest Pain": 5.35,
-    "Coughing of Blood": 4.56,
-    "Fatigue": 2.38,
-    "Weight Loss": 3.94,
-    "Shortness of Breath": 4.35,
-    "Wheezing": 3.19,
-    "Swallowing Difficulty": 3.03,
-    "Clubbing of Finger Nails": 4.68,
-    "Frequent Cold": 2.54,
-    "Dry Cough": 3.74,
-    "Snoring": 2.03
+    "Passive Smoker": 4.43,
+    "Chest Pain": 4.91,
+    "Coughing of Blood": 4.24,
+    "Fatigue": 2.24,
+    "Weight Loss": 3.51,
+    "Shortness of Breath": 3.96,
+    "Wheezing": 2.83,
+    "Swallowing Difficulty": 2.54,
+    "Clubbing of Finger Nails": 4.37,
+    "Frequent Cold": 2.48,
+    "Dry Cough": 3.9,
+    "Snoring": 1.9
    }
   },
   {
    "rule": 3,
    "records": 69,
-   "predicts": 1,
-   "support_seeds": 10,
+   "predicts": 0,
+   "record_classes": [
+    45,
+    24,
+    0
+   ],
+   "support_seeds": 7,
    "centre": {
-    "Age": 36.53,
-    "Gender": 1.39,
-    "Air Pollution": 3.82,
-    "Alcohol use": 3.89,
-    "Dust Allergy": 5.2,
-    "OccuPational Hazards": 4.34,
-    "Genetic Risk": 4.12,
-    "chronic Lung Disease": 4.15,
-    "Balanced Diet": 4.5,
-    "Obesity": 4.19,
-    "Smoking": 3.5,
-    "Passive Smoker": 3.8,
-    "Chest Pain": 4.05,
-    "Coughing of Blood": 5.43,
-    "Fatigue": 4.91,
-    "Weight Loss": 3.88,
-    "Shortness of Breath": 4.63,
-    "Wheezing": 4.92,
-    "Swallowing Difficulty": 5.18,
-    "Clubbing of Finger Nails": 4.23,
-    "Frequent Cold": 4.41,
-    "Dry Cough": 3.46,
-    "Snoring": 3.87
+    "Age": 36.32,
+    "Gender": 1.42,
+    "Air Pollution": 3.38,
+    "Alcohol use": 3.35,
+    "Dust Allergy": 4.11,
+    "OccuPational Hazards": 3.89,
+    "Genetic Risk": 3.28,
+    "chronic Lung Disease": 3.37,
+    "Balanced Diet": 3.77,
+    "Obesity": 3.15,
+    "Smoking": 3.48,
+    "Passive Smoker": 2.93,
+    "Chest Pain": 3.35,
+    "Coughing of Blood": 3.62,
+    "Fatigue": 3.24,
+    "Weight Loss": 3.35,
+    "Shortness of Breath": 3.6,
+    "Wheezing": 2.65,
+    "Swallowing Difficulty": 3.02,
+    "Clubbing of Finger Nails": 2.0,
+    "Frequent Cold": 3.22,
+    "Dry Cough": 3.51,
+    "Snoring": 2.44
+   }
+  },
+  {
+   "rule": 4,
+   "records": 66,
+   "predicts": 2,
+   "record_classes": [
+    2,
+    14,
+    50
+   ],
+   "support_seeds": 6,
+   "centre": {
+    "Age": 35.59,
+    "Gender": 1.35,
+    "Air Pollution": 5.03,
+    "Alcohol use": 5.8,
+    "Dust Allergy": 5.54,
+    "OccuPational Hazards": 4.82,
+    "Genetic Risk": 4.9,
+    "chronic Lung Disease": 5.09,
+    "Balanced Diet": 4.96,
+    "Obesity": 3.37,
+    "Smoking": 3.9,
+    "Passive Smoker": 4.03,
+    "Chest Pain": 4.47,
+    "Coughing of Blood": 6.05,
+    "Fatigue": 4.62,
+    "Weight Loss": 4.63,
+    "Shortness of Breath": 5.96,
+    "Wheezing": 5.06,
+    "Swallowing Difficulty": 4.79,
+    "Clubbing of Finger Nails": 4.64,
+    "Frequent Cold": 4.08,
+    "Dry Cough": 3.84,
+    "Snoring": 3.29
    }
   }
  ]
