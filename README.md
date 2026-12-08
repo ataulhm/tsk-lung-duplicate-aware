@@ -19,12 +19,14 @@ This repository holds the code and results for the paper "Duplicate-aware evalua
   - a control experiment on pairing clinical records with unrelated CT images.
 
 ## Setup
+The paper's results were produced with PyTorch (default backend). Install PyTorch first, with the CUDA build for your GPU from https://pytorch.org/get-started/locally/ (CPU-only gives identical results), then:
 ```
 pip install -r requirements.txt
 ```
-Put the data in `data/` as described in `data/README.md`.
+Put the data in `data/` as described in `data/README.md`. To check that PyTorch sees the GPU: `cd src && python check_torch.py`.
 
 ## Reproduce
+On Windows, `./run_all_torch.ps1` runs everything (add `-Device cpu` to force the CPU; output in `results_torch/`). Step by step:
 ```
 cd src
 python duplicate_audit.py ../results/main            # Table 1 counts -> duplicate_audit.json
@@ -43,9 +45,15 @@ python consensus_rules.py D1 ../results/consensus
 python consensus_rules.py D2 ../results/consensus
 python ct_pairing_control.py ../results/pairing      # needs data/pairing (see data/README.md)
 ```
-Seeds are fixed (42-44 for the CV splits, 42-71 for the rule experiments).
+Seeds are fixed (42-44 for the CV splits, 42-71 for the rule experiments). `NF_DEVICE=cpu|cuda` chooses the device; CPU and GPU runs give identical predictions.
 
-Early stopping follows the evaluation protocol: under grouped CV the 15% validation part of each training fold is a `GroupShuffleSplit` over predictor profiles, under naive CV it is a random split of records. (An earlier version used Keras `validation_split`, i.e. the last 15% of rows; on D1 about 97% of those validation rows had an exact duplicate in the fitting part, so early stopping never triggered. `es_sensitivity.py` documents this.) The stability and consensus experiments train on unique records only, where the row-order split cannot leak. On a 2-core CPU the full run takes several hours, mostly because of the TSK models on D1.
+Early stopping follows the evaluation protocol: under grouped CV the 15% validation part of each training fold is a `GroupShuffleSplit` over predictor profiles, under naive CV it is a random split of records. (An earlier version used Keras `validation_split`, i.e. the last 15% of rows; on D1 about 97% of those validation rows had an exact duplicate in the fitting part, so early stopping never triggered. `es_sensitivity.py` documents this.) The stability and consensus experiments train on unique records only, where the row-order split cannot leak. With PyTorch the main CV runs take a few minutes per dataset.
+
+## Backends: PyTorch (default) and TensorFlow
+
+The TSK and ANFIS-grid4 models exist in two equivalent implementations: `src/nf_torch.py` (PyTorch, the default, which produced every number in the paper) and `src/nf_tf.py` (TensorFlow/Keras, the earlier implementation, selected with `NF_BACKEND=tf` after `pip install -r requirements-tensorflow.txt`). Both use the same layers, initialisers, Adam settings (lr 0.01, eps 1e-7), batch size, epoch limit, validation splits and early-stopping rule (patience 15, best weights restored). The scikit-learn baselines do not depend on the backend.
+
+The two frameworks draw different random numbers, so their results are not digit-for-digit equal. Across all models, both protocols and three seeds, the TSK and ANFIS accuracies of the two backends differed by at most 1.5 points, in both directions, within seed-to-seed variation; the conclusions are the same. The TensorFlow result files remain in this repository's history (the commits before 8 December 2026).
 
 ## Results files
 | Folder | Contents |
@@ -73,13 +81,13 @@ Early stopping follows the evaluation protocol: under grouped CV the 15% validat
 | Table 4 (rules), rule stability (4 and 8 rules), SHAP comparison | `results/main/rules_D*.json`, `rules_D*_R8.json` |
 | Table 5 (consensus rule base) | `results/consensus/consensus_D*.json` |
 | Table 6 (CT pairing control) | `results/pairing/pairing_runs.csv` |
-| Table 8 (early-stopping sensitivity) | `results/es_sensitivity/` |
+| Table 7 (early-stopping sensitivity) | `results/es_sensitivity/` |
 | D2 276-row sensitivity (Section 4.3) | `results/main/unique_record_sensitivity.csv` |
 
 Values in the paper are rounded from full precision; recompute from the per-seed files rather than from the 4-decimal summaries if you need the third decimal.
 
 ## Software
-The results in the paper were produced on Linux with Python 3.13.18 (TensorFlow 2.21.0, scikit-learn 1.9.1, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1, SHAP 0.54.1; pinned in `requirements.txt`) on a 2-core CPU without GPU.
+The results in the paper were produced on Windows 11 with Python 3.12.10, PyTorch 2.15.0 (CUDA 13.2, NVIDIA GeForce RTX 4050 Laptop GPU), scikit-learn 1.9.1, NumPy 2.5.4, pandas 3.1.2, SciPy 1.18.1, SHAP 0.54.1 and Matplotlib 3.11.2 (pinned in `requirements.txt`). The CT pairing control was run with the same code on a Linux CPU; CPU and GPU runs give identical predictions.
 
 ## Citation
 The accompanying manuscript is under review. Until it is published, please cite this repository (see `CITATION.cff`):

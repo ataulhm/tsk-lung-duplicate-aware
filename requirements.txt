@@ -1,7 +1,10 @@
-numpy==2.5.3
-pandas==3.0.5
+# Environment that produced the paper's results (Windows 11, Python 3.12.10).
+# Install torch first with the CUDA build for your GPU from https://pytorch.org/get-started/locally/
+# (a CPU-only build also works and gives identical results).
+torch==2.15.0
+numpy==2.5.4
+pandas==3.1.2
 scipy==1.18.1
 scikit-learn==1.9.1
-tensorflow==2.21.0
 shap==0.54.1
-matplotlib
+matplotlib==3.11.2

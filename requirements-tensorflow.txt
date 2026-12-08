@@ -1,0 +1,8 @@
+# Optional: the earlier TensorFlow implementation (NF_BACKEND=tf); its results are in this repository's history.
+tensorflow==2.21.0
+numpy
+pandas
+scipy
+scikit-learn>=1.9,<1.11
+shap
+matplotlib
