@@ -25,6 +25,11 @@ pip install -r requirements.txt
 ```
 Put the data in `data/` as described in `data/README.md`. To check that PyTorch sees the GPU: `cd src && python check_torch.py`.
 
+## Run on Google Colab
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ataulhm/tsk-lung-duplicate-aware/blob/main/colab/Paper1_Colab.ipynb)
+
+`colab/Paper1_Colab.ipynb` runs the experiments on a Colab GPU with Colab's own PyTorch, pins scikit-learn 1.9.1 and SHAP 0.54.1, takes the two CSV files from `MyDrive/Paper1_Colab/data/` (or asks you to upload them), and compares the results with the paper's run (`comparison_with_paper.csv`). Expect the scikit-learn baselines to match and the TSK/ANFIS accuracies to differ slightly, because the GPU, PyTorch and CUDA versions differ from the paper's environment.
+
 ## Reproduce
 On Windows, `./run_all_torch.ps1` runs everything (add `-Device cpu` to force the CPU; output in `results_torch/`). Step by step:
 ```
