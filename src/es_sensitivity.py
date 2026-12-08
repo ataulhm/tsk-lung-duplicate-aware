@@ -6,23 +6,20 @@ Also records, for each fold, the epoch with the lowest validation loss and the s
 that a row-order split (last 15% of rows, the earlier code) would have shared with the fit part.
 Usage: python es_sensitivity.py D1|D2 OUT_DIR [SEEDS, e.g. 42,43,44]
 """
-import os, sys, json, numpy as np, pandas as pd, tensorflow as tf
-from sklearn.model_selection import StratifiedGroupKFold, GroupShuffleSplit
+import os, sys, json, numpy as np, pandas as pd
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.preprocessing import StandardScaler
 from sklearn.feature_selection import mutual_info_classif
-from run_cv_experiments import load, TSK, ANFISGrid, softmax
+from run_cv_experiments import load, TSK, ANFISGrid, softmax, fit_keras
 
 
 def fit(layer, Xtr, ytr, gtr, seed, mode):
-    tf.keras.utils.set_random_seed(seed)
-    inp = tf.keras.Input((Xtr.shape[1],)); m = tf.keras.Model(inp, layer(inp))
-    m.compile(tf.keras.optimizers.Adam(1e-2), tf.keras.losses.SparseCategoricalCrossentropy(from_logits=True))
     if mode == "fixed150":
-        m.fit(Xtr, ytr, epochs=150, batch_size=32, verbose=0); return m, 150
-    fi, vi = next(GroupShuffleSplit(n_splits=1, test_size=0.15, random_state=seed).split(Xtr, ytr, gtr))
-    cb = [tf.keras.callbacks.EarlyStopping("val_loss", patience=15, restore_best_weights=True)]
-    h = m.fit(Xtr[fi], ytr[fi], validation_data=(Xtr[vi], ytr[vi]), epochs=150, batch_size=32, verbose=0, callbacks=cb)
-    return m, int(np.argmin(h.history["val_loss"])) + 1
+        m = fit_keras(layer, Xtr, ytr, seed, epochs=150, early_stopping=False)
+    else:
+        m = fit_keras(layer, Xtr, ytr, seed, epochs=150, groups=gtr)
+    return m, m.best_epoch
 
 
 def main(name, out, seeds=(42, 43, 44)):

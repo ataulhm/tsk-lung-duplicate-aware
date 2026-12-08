@@ -5,12 +5,12 @@ D2 = 'survey lung cancer.csv' (309 rows, 15 features, 2 classes)
 Protocols: naive (StratifiedKFold) vs grouped (StratifiedGroupKFold, group = identical feature vector)
 Seeds 42/43/44 x 5 folds. Saves out-of-fold probabilities for calibration and bootstrap analysis.
 usage: python3 run_cv_experiments.py D1|D2 OUTDIR
+Backend for TSK/ANFIS: NF_BACKEND=torch (default, paper results) or NF_BACKEND=tf (earlier TensorFlow implementation)
 """
-import json, sys, os, time, itertools
+import json, sys, os, time, warnings
 import numpy as np, pandas as pd
-os.environ["TF_CPP_MIN_LOG_LEVEL"] = "3"
-import tensorflow as tf
-from sklearn.model_selection import StratifiedKFold, StratifiedGroupKFold, GroupShuffleSplit
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sklearn.model_selection import StratifiedKFold, StratifiedGroupKFold
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
@@ -18,6 +18,10 @@ from sklearn.svm import SVC
 from sklearn.neural_network import MLPClassifier
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.feature_selection import mutual_info_classif
+
+# scikit-learn 1.9 deprecates SVC(probability=True) (removed in 1.11). We keep it so the SVM baseline stays
+# identical to the paper; scikit-learn is pinned below 1.11 in the requirements.
+warnings.filterwarnings("ignore", message=".*`probability` parameter was deprecated.*", category=FutureWarning)
 
 DATA = os.environ.get("DATA_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data"))
 D1 = os.path.join(DATA, "cancer patient data sets.csv")
@@ -41,63 +45,11 @@ def load(name):
     return X, y.astype(np.int32), groups, f
 
 
-class TSK(tf.keras.layers.Layer):
-    """First-order TSK: Gaussian MFs, normalised firing (softmax of -distance), linear consequents."""
-    def __init__(self, R, D, C, **kw):
-        super().__init__(**kw); self.R, self.D, self.C = R, D, C
-    def build(self, s):
-        self.c = self.add_weight(shape=(self.R, self.D), initializer="random_normal", name="centers")
-        self.s = self.add_weight(shape=(self.R, self.D), initializer=tf.keras.initializers.Constant(1.0), name="sigmas")
-        self.W = self.add_weight(shape=(self.R, self.D, self.C), initializer="random_normal", name="W")
-        self.b = self.add_weight(shape=(self.R, self.C), initializer="zeros", name="b")
-    def firing(self, x):
-        sig = tf.nn.softplus(self.s) + 1e-6
-        dist = tf.reduce_sum(tf.square(tf.expand_dims(x, 1) - self.c) / (2 * tf.square(sig)), -1)
-        return tf.nn.softmax(-dist, -1)
-    def call(self, x):
-        w = self.firing(x)
-        lin = tf.einsum("bd,rdc->brc", x, self.W) + self.b
-        return tf.reduce_sum(tf.expand_dims(w, -1) * lin, 1)
-
-
-class ANFISGrid(tf.keras.layers.Layer):
-    """Classic ANFIS-style grid partition: 2 shared Gaussian MFs per input, all 2^D rules (D small)."""
-    def __init__(self, D, C, **kw):
-        super().__init__(**kw); self.D, self.C = D, C
-        self.idx = np.array(list(itertools.product([0, 1], repeat=D)), dtype=np.int32)  # (R, D)
-        self.R = len(self.idx)
-    def build(self, s):
-        self.m = self.add_weight(shape=(self.D, 2), initializer=tf.keras.initializers.Constant([[-1.0, 1.0]] * self.D), name="mf_c")
-        self.s = self.add_weight(shape=(self.D, 2), initializer=tf.keras.initializers.Constant(1.0), name="mf_s")
-        self.W = self.add_weight(shape=(self.R, self.D, self.C), initializer="random_normal", name="W")
-        self.b = self.add_weight(shape=(self.R, self.C), initializer="zeros", name="b")
-    def call(self, x):
-        sig = tf.nn.softplus(self.s) + 1e-6
-        cr = tf.stack([tf.gather(self.m[d], self.idx[:, d]) for d in range(self.D)], 1)   # (R, D)
-        sr = tf.stack([tf.gather(sig[d], self.idx[:, d]) for d in range(self.D)], 1)
-        dist = tf.reduce_sum(tf.square(tf.expand_dims(x, 1) - cr) / (2 * tf.square(sr)), -1)
-        w = tf.nn.softmax(-dist, -1)
-        lin = tf.einsum("bd,rdc->brc", x, self.W) + self.b
-        return tf.reduce_sum(tf.expand_dims(w, -1) * lin, 1)
-
-
-def fit_keras(layer, Xtr, ytr, seed, epochs=150, groups=None):
-    """Adam, early stopping on 15% of the training data.
-    groups=None : last 15% of rows (used only on unique records, where rows cannot repeat).
-    groups given: a GroupShuffleSplit, so records of one group are all in the fit part or all in the
-                  validation part (pass np.arange(n) for a plain random split)."""
-    tf.keras.utils.set_random_seed(seed)
-    inp = tf.keras.Input((Xtr.shape[1],))
-    m = tf.keras.Model(inp, layer(inp))
-    m.compile(tf.keras.optimizers.Adam(1e-2), tf.keras.losses.SparseCategoricalCrossentropy(from_logits=True))
-    cb = [tf.keras.callbacks.EarlyStopping("val_loss", patience=15, restore_best_weights=True)]
-    if groups is None:
-        m.fit(Xtr, ytr, validation_split=0.15, epochs=epochs, batch_size=32, verbose=0, callbacks=cb)
-    else:
-        fit_i, val_i = next(GroupShuffleSplit(n_splits=1, test_size=0.15, random_state=seed).split(Xtr, ytr, groups))
-        m.fit(Xtr[fit_i], ytr[fit_i], validation_data=(Xtr[val_i], ytr[val_i]), epochs=epochs, batch_size=32,
-              verbose=0, callbacks=cb)
-    return m
+BACKEND = os.environ.get("NF_BACKEND", "torch").lower()   # "torch" (paper results, default) or "tf" (earlier implementation)
+if BACKEND == "torch":
+    from nf_torch import TSK, ANFISGrid, fit_keras
+else:
+    from nf_tf import TSK, ANFISGrid, fit_keras
 
 
 def softmax(z):
@@ -117,7 +69,9 @@ def run(name, out):
             cv = StratifiedKFold(5, shuffle=True, random_state=seed) if proto == "naive" else StratifiedGroupKFold(5, shuffle=True, random_state=seed)
             P = {m: np.zeros((N, C), np.float32) for m in allm}
             fold_ids = np.zeros(N, int)
-            for k, (tr, te) in enumerate(cv.split(X, y, groups)):
+            # StratifiedKFold ignores groups, so pass them only to the grouped splitter (same folds either way)
+            splits = cv.split(X, y, groups) if proto == "grouped" else cv.split(X, y)
+            for k, (tr, te) in enumerate(splits):
                 fold_ids[te] = k
                 sc = StandardScaler().fit(X[tr]); Xtr, Xte = sc.transform(X[tr]), sc.transform(X[te])
                 es_groups = groups[tr] if proto == "grouped" else np.arange(len(tr))  # early-stopping split follows the protocol
@@ -138,10 +92,11 @@ def run(name, out):
             for m in allm:
                 oof[f"{proto}|{seed}|{m}"] = P[m].tolist()
             oof[f"{proto}|{seed}|folds"] = fold_ids.tolist()
-            json.dump(oof, open(os.path.join(out, f"oof_{name}.json"), "w"))
-    json.dump({"y": y.tolist(), "groups": groups.tolist(), "features": feats,
-               "fit_time_s": {m: float(np.mean(v)) for m, v in times.items()}},
-              open(os.path.join(out, f"meta_{name}.json"), "w"))
+            with open(os.path.join(out, f"oof_{name}.json"), "w") as fh:
+                json.dump(oof, fh)
+    with open(os.path.join(out, f"meta_{name}.json"), "w") as fh:
+        json.dump({"y": y.tolist(), "groups": groups.tolist(), "features": feats,
+                   "fit_time_s": {m: float(np.mean(v)) for m, v in times.items()}}, fh)
 
 
 if __name__ == "__main__":
