@@ -28,7 +28,7 @@ Put the data in `data/` as described in `data/README.md`. To check that PyTorch 
 ## Run on Google Colab
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ataulhm/tsk-lung-duplicate-aware/blob/main/colab/Paper1_Colab.ipynb)
 
-`colab/Paper1_Colab.ipynb` runs the experiments on a Colab GPU with Colab's own PyTorch, pins scikit-learn 1.9.1 and SHAP 0.54.1, takes the two CSV files from `MyDrive/Paper1_Colab/data/` (or asks you to upload them), and compares the results with the paper's run (`comparison_with_paper.csv`). Expect the scikit-learn baselines to match and the TSK/ANFIS accuracies to differ slightly, because the GPU, PyTorch and CUDA versions differ from the paper's environment.
+`colab/Paper1_Colab.ipynb` runs the experiments on a Colab GPU with Colab's own PyTorch, pins scikit-learn 1.9.1 and SHAP 0.54.1, takes the two CSV files from `MyDrive/Paper1_Colab/data/` (or asks you to upload them), and compares the results with the paper's run (`comparison_with_paper.csv`). An independent run of the full pipeline on a Colab Tesla T4 (Linux, Python 3.13, PyTorch 2.14.1, CUDA 13.0) reproduced every predicted label and every value in Tables 1–7 of the paper; predicted probabilities differed by at most 0.0004. That run's results and a file-by-file comparison are in `results/colab_reproduction/`.
 
 ## Reproduce
 On Windows, `./run_all_torch.ps1` runs everything (add `-Device cpu` to force the CPU; output in `results_torch/`). Step by step:
@@ -75,6 +75,7 @@ The two frameworks draw different random numbers, so their results are not digit
 | `results/es_sensitivity/` | Early-stopping sensitivity (`es_sensitivity_D*.csv` per seed, `es_folds_D*.csv` best epoch per fold) |
 | `figures/` | Fig. 1 files |
 | `results/pairing/` | CT pairing control (`pairing_runs.csv` per seed, `pairing_summary.csv` mean and sample SD) |
+| `results/colab_reproduction/` | Independent re-run on Google Colab (Tesla T4) and its file-by-file comparison with the results above |
 
 ## Where each result in the paper comes from
 | Paper | File |
@@ -92,7 +93,7 @@ The two frameworks draw different random numbers, so their results are not digit
 Values in the paper are rounded from full precision; recompute from the per-seed files rather than from the 4-decimal summaries if you need the third decimal.
 
 ## Software
-The results in the paper were produced on Windows 11 with Python 3.12.10, PyTorch 2.15.0 (CUDA 13.2, NVIDIA GeForce RTX 4050 Laptop GPU), scikit-learn 1.9.1, NumPy 2.5.4, pandas 3.1.2, SciPy 1.18.1, SHAP 0.54.1 and Matplotlib 3.11.2 (pinned in `requirements.txt`). The CT pairing control was run with the same code on a Linux CPU; CPU and GPU runs give identical predictions.
+The results in the paper were produced on Windows 11 with Python 3.12.10, PyTorch 2.15.0 (CUDA 13.2, NVIDIA GeForce RTX 4050 Laptop GPU), scikit-learn 1.9.1, NumPy 2.5.4, pandas 3.1.2, SciPy 1.18.1, SHAP 0.54.1 and Matplotlib 3.11.2 (pinned in `requirements.txt`). The CT pairing control was run with the same code on a Linux CPU; CPU and GPU runs give identical predictions. A full re-run on Google Colab (Tesla T4, Linux, Python 3.13.16, PyTorch 2.14.1, CUDA 13.0, NumPy 2.4.6, pandas 2.2.3, SciPy 1.16.3) reproduced every result (see `results/colab_reproduction/`).
 
 ## Citation
 The accompanying manuscript is under review. Until it is published, please cite this repository (see `CITATION.cff`):
