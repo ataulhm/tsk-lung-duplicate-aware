@@ -1,0 +1,13 @@
+{
+ "python": "3.13.16",
+ "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+ "torch": "2.14.1+cu130",
+ "cuda": "13.0",
+ "gpu": "Tesla T4",
+ "numpy": "2.4.6",
+ "pandas": "2.2.3",
+ "scipy": "1.16.3",
+ "scikit-learn": "1.9.1",
+ "shap": "0.54.1",
+ "matplotlib": "3.10.0"
+}
