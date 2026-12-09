@@ -1,0 +1,67 @@
+{
+ "D1": {
+  "records": 1000,
+  "features": 23,
+  "label_column": "Lebel",
+  "class_counts": {
+   "High": 365,
+   "Low": 303,
+   "Medium": 332
+  },
+  "duplicates_all_columns_incl_ids": 0,
+  "predictor_profiles": 152,
+  "records_duplicating_another_features_only": 848,
+  "duplicate_rows_features_and_label": 848,
+  "rows_left_after_whole_row_dedup": 152,
+  "profiles_with_conflicting_labels": 0,
+  "records_in_conflicting_profiles": 0,
+  "conflicting_profiles": [],
+  "profile_size_counts": {
+   "1": 54,
+   "2": 2,
+   "3": 1,
+   "7": 2,
+   "8": 7,
+   "9": 40,
+   "10": 39,
+   "11": 2,
+   "18": 1,
+   "19": 1,
+   "20": 3
+  }
+ },
+ "D2": {
+  "records": 309,
+  "features": 15,
+  "label_column": "LUNG_CANCER",
+  "class_counts": {
+   "NO": 39,
+   "YES": 270
+  },
+  "duplicates_all_columns_incl_ids": 33,
+  "predictor_profiles": 275,
+  "records_duplicating_another_features_only": 34,
+  "duplicate_rows_features_and_label": 33,
+  "rows_left_after_whole_row_dedup": 276,
+  "profiles_with_conflicting_labels": 1,
+  "records_in_conflicting_profiles": 2,
+  "conflicting_profiles": [
+   {
+    "GENDER": "M",
+    "AGE": 64,
+    "SMOKING": 2,
+    "LUNG_CANCER": "YES"
+   },
+   {
+    "GENDER": "M",
+    "AGE": 64,
+    "SMOKING": 2,
+    "LUNG_CANCER": "NO"
+   }
+  ],
+  "profile_size_counts": {
+   "1": 241,
+   "2": 34
+  }
+ }
+}
